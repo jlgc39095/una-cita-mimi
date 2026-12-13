@@ -114,13 +114,6 @@
     <div class="pill-you">TÚ Y YO</div>
   </header>
 
-  <div class="comp">Mi cómplice:
-    <span class="opts">
-      <button id="optMimi" class="active" onclick="setChar('mimi')">Mimí</button>
-      <button id="optMickey" onclick="setChar('mickey')">Mickey</button>
-    </span>
-  </div>
-
   <!-- PASO 1 -->
   <section class="step on" id="s1">
     <div class="kicker">01 / UNA PREGUNTA DEL CORAZÓN</div>
@@ -298,12 +291,6 @@ const PLANS = [
   {id:'minigolf',name:'Minigolf',       tag:'Nos reímos un poco',  icon:'<path d="M6 21V4 M6 5h11l-2.5 3L17 11H6"/>'},
   {id:'sorpresa',name:'Sorpréndeme',    tag:'Me dejo llevar',      icon:'<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8z"/>'}
 ];
-function setChar(c){
-  state.char = c;
-  document.getElementById('optMimi').classList.toggle('active', c==='mimi');
-  document.getElementById('optMickey').classList.toggle('active', c==='mickey');
-  paintCircles(poseFor(state.step));
-}
 function poseFor(step){
   if(step===1) return 'carta';
   if(step===2) return 'sorpresa';
