@@ -382,7 +382,7 @@ function confirmWA(){
   const dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const fecha = dias[state.date.getDay()] + ' ' + fmtDate(state.date);
   const msg = '¡Sí, quiero! 💕 Elegí el ' + fecha + ' · Plan: ' + (p ? p.name : 'Sorpréndeme') + '. ¡Tenemos una cita!';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  window.open('https://wa.me/526692139102?text=' + encodeURIComponent(msg), '_blank');
 }
 function confetti(){
   const card = document.getElementById('card');
