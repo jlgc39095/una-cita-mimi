@@ -56,6 +56,8 @@
   }
   .btn:disabled{opacity:.45; cursor:not-allowed; box-shadow:none;}
   .btn:active{transform:scale(.985);}
+  .btn-wa{display:block; width:100%; margin-top:14px; border:none; cursor:pointer; background:#25d366; color:#fff; font-family:'Nunito'; font-weight:800; font-size:17px; padding:15px; border-radius:999px; box-shadow:0 10px 22px rgba(37,211,102,.35); transition:.2s;}
+  .btn-wa:active{transform:scale(.985);}
   .back{display:block; margin:16px auto 0; background:none; border:none; color:#8a7468; font-family:'Nunito'; font-size:15px; font-weight:700; cursor:pointer;}
   .nozone{position:relative; height:86px; margin-top:14px;}
   #btnNo{
@@ -171,6 +173,7 @@
       <label>PLAN</label><div class="val" id="sumPlan"></div>
       <div class="foot">Un día para guardar en el corazón.</div>
     </div>
+    <button class="btn-wa" onclick="confirmWA()">Confirmar por WhatsApp 💬</button>
     <button class="btn" onclick="go(3)">Cambiar el plan</button>
     <button class="back" onclick="go(2)">← Cambiar la fecha</button>
   </section>
@@ -373,6 +376,13 @@ function fillSummary(){
   document.getElementById('sumDate').textContent = fmtDate(state.date);
   const p = PLANS.find(x=>x.id===state.plan);
   document.getElementById('sumPlan').textContent = p ? p.name : '—';
+}
+function confirmWA(){
+  const p = PLANS.find(x=>x.id===state.plan);
+  const dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const fecha = dias[state.date.getDay()] + ' ' + fmtDate(state.date);
+  const msg = '¡Sí, quiero! 💕 Elegí el ' + fecha + ' · Plan: ' + (p ? p.name : 'Sorpréndeme') + '. ¡Tenemos una cita!';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 function confetti(){
   const card = document.getElementById('card');
